@@ -1,0 +1,16 @@
+#secrets 
+
+.env
+
+#python
+
+.venv/
+__pycache__/
+
+# data 
+
+/data/raw/
+
+
+
+
