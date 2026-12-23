@@ -1,0 +1,22 @@
+name: shopflow
+version: "1.0.0"
+config-version: 2
+
+profile: shopflow
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  shopflow:
+    staging:
+      +schema: staging
+      +materialized: view
+
+    core:
+      +schema: core
+      +materialized: table
+
+    mart:
+      +schema: mart
+      +materialized: table
