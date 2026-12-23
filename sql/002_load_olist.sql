@@ -1,6 +1,14 @@
 BEGIN;
 
-TRUNCATE TABLE ops.order_items, ops.orders, ops.customers;
+TRUNCATE TABLE
+    ops.order_items,
+    ops.orders,
+    ops.customers,
+    ops.products;
+
+
+
+
 
 COPY ops.customers (
     customer_id,
@@ -11,10 +19,6 @@ COPY ops.customers (
 )
 FROM '/data/olist/olist_customers_dataset.csv'
 WITH (FORMAT CSV, HEADER TRUE);
-
-
-
-
 
 COPY ops.orders (
     order_id,
@@ -38,7 +42,27 @@ COPY ops.order_items (
     price,
     freight_value
 )
+
+
+
+
+
+
 FROM '/data/olist/olist_order_items_dataset.csv'
+WITH (FORMAT CSV, HEADER TRUE);
+
+COPY ops.products (
+    product_id,
+    product_category_name,
+    product_name_lenght,
+    product_description_lenght,
+    product_photos_qty,
+    product_weight_g,
+    product_length_cm,
+    product_height_cm,
+    product_width_cm
+)
+FROM '/data/olist/olist_products_dataset.csv'
 WITH (FORMAT CSV, HEADER TRUE);
 
 COMMIT;
